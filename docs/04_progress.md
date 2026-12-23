@@ -238,6 +238,14 @@ day-grouped 0.3459 and the two unseen-period numbers sit next to it.
   to match the artifact's pickle version (1.9.1 broke `SimpleImputer` at prediction time).
   `python tests/test_app.py` passes 8/8 and `streamlit run app/streamlit_app.py` serves HTTP 200.
   No project files were changed; `data/processed/` CSVs are not needed by the app (Decision #54).
+- **Derived data rebuilt on the local machine:** `python scripts/build_dataset.py` completed in
+  2,411 s, writing `flights_clean.csv` (5,714,007 rows), `flights_model_sample.csv` (100,000 rows,
+  18.61% delayed), `split_indices.csv` (80,000 / 20,000) and refreshing `full_data_scan.json` —
+  all matching the documented numbers exactly.
+- **Presentation PDF:** `scripts/build_presentation.py` renders a 30-slide 16:9 deck from the phase
+  docs to `reports/Flight_Delay_Early_Alert_Presentation.pdf` (1.74 MB, 35/35 figures embedded,
+  selectable text, 0 overflow on spot-checked slides) using Microsoft Edge headless — no new
+  libraries installed (Decision #55).
 
 ---
 
