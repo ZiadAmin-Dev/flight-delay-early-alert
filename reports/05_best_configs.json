@@ -1,0 +1,32 @@
+{
+ "LogisticRegression": {
+  "config": "cand_09",
+  "params": {
+   "class_weight": null,
+   "C": 0.03827494478516313
+  }
+ },
+ "RandomForest": {
+  "config": "cand_03",
+  "params": {
+   "n_estimators": 300,
+   "min_samples_leaf": 2,
+   "max_features": "sqrt",
+   "max_depth": 30,
+   "class_weight": "balanced"
+  }
+ },
+ "XGBoost": {
+  "config": "cand_03",
+  "params": {
+   "subsample": 0.8,
+   "scale_pos_weight": 3,
+   "reg_lambda": 5,
+   "n_estimators": 600,
+   "min_child_weight": 10,
+   "max_depth": 7,
+   "learning_rate": 0.05,
+   "colsample_bytree": 1.0
+  }
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "ranking": [
+  {
+   "feature": "day_of_year",
+   "mean_abs_shap": 0.31148
+  },
+  {
+   "feature": "dep_minute",
+   "mean_abs_shap": 0.29196
+  },
+  {
+   "feature": "AIRLINE",
+   "mean_abs_shap": 0.16128
+  },
+  {
+   "feature": "DESTINATION_AIRPORT",
+   "mean_abs_shap": 0.13327
+  },
+  {
+   "feature": "ORIGIN_AIRPORT",
+   "mean_abs_shap": 0.12313
+  },
+  {
+   "feature": "arrival_minute",
+   "mean_abs_shap": 0.11224
+  },
+  {
+   "feature": "SCHEDULED_TIME",
+   "mean_abs_shap": 0.08922
+  },
+  {
+   "feature": "DISTANCE",
+   "mean_abs_shap": 0.08871
+  },
+  {
+   "feature": "DAY_OF_WEEK",
+   "mean_abs_shap": 0.07397
+  },
+  {
+   "feature": "DAY",
+   "mean_abs_shap": 0.07051
+  },
+  {
+   "feature": "MONTH",
+   "mean_abs_shap": 0.0116
+  },
+  {
+   "feature": "dep_hour",
+   "mean_abs_shap": 0.00423
+  },
+  {
+   "feature": "is_weekend_flight",
+   "mean_abs_shap": 0.0
+  }
+ ],
+ "reconstruction_error": 3.3147871363325976e-06,
+ "base_value": -0.3503533899784088,
+ "high_risk": {
+  "row": 13969,
+  "score": 0.9155,
+  "actual": 1,
+  "airline": "UA",
+  "route": "DEN->IAH",
+  "dep": "17:40",
+  "date": "1/4",
+  "raises": [
+   "calendar / season: 01/04",
+   "origin airport: DEN",
+   "departure at 17:40"
+  ],
+  "lowers": [
+   "destination airport: IAH",
+   "a 140-minute scheduled block time",
+   "airline: UA"
+  ]
+ },
+ "missed_early": {
+  "row": 14182,
+  "score": 0.3922,
+  "actual": 1,
+  "airline": "UA",
+  "route": "ORD->MSY",
+  "dep": "09:00",
+  "date": "7/16",
+  "raises": [
+   "origin airport: ORD",
+   "a 837-mile route",
+   "airline: UA"
+  ],
+  "lowers": [
+   "departure at 09:00",
+   "scheduled arrival at 11:20",
+   "a 140-minute scheduled block time"
+  ]
+ },
+ "cleared": {
+  "row": 14571,
+  "score": 0.0381,
+  "actual": 0,
+  "airline": "WN",
+  "route": "PHL->BNA",
+  "dep": "06:45",
+  "date": "5/2",
+  "raises": [
+   "origin airport: PHL",
+   "a 125-minute scheduled block time",
+   "a 675-mile route"
+  ],
+  "lowers": [
+   "departure at 06:45",
+   "calendar / season: 05/02",
+   "destination airport: BNA"
+  ]
+ }
+}

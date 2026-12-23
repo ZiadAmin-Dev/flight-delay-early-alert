@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Environment files
+.env
+.env.*
+
+# Data (keep the folders via .gitkeep, but never commit the 592 MB raw file or derived files)
+data/raw/*.csv
+data/processed/*.csv
+data/processed/*.json
+reports/_jobs_*.csv
+reports/_queue_*.json
+reports/predictions/
+
+# Common local artifacts
+*.log
+
+# Model artifacts are tracked on purpose: the app needs them and they contain no personal data.
+# models/*.joblib
