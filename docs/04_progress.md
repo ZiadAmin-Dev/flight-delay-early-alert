@@ -234,6 +234,10 @@ day-grouped 0.3459 and the two unseen-period numbers sit next to it.
   `ZiadAmin-Dev/flight-delay-early-alert`, and committed 114 tracked files (~6.9 MB): code, docs,
   executed notebooks, figures, evidence reports and the tracked model artifact. The 592 MB raw CSV,
   derived data files and job queues stay git-ignored; no credentials or personal data are tracked.
+- **Local app check (Python 3.14):** installed `streamlit` and `xgboost`, pinned `scikit-learn==1.7.2`
+  to match the artifact's pickle version (1.9.1 broke `SimpleImputer` at prediction time).
+  `python tests/test_app.py` passes 8/8 and `streamlit run app/streamlit_app.py` serves HTTP 200.
+  No project files were changed; `data/processed/` CSVs are not needed by the app (Decision #54).
 
 ---
 

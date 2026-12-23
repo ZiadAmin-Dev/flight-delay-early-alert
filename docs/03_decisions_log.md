@@ -81,6 +81,7 @@ later session knows **what** was decided, **why**, and what was rejected.
 | 51 | Project | Modelling runs on the sample but **every descriptive number uses all cleaned rows**, and the documents say which is which. | Mixing sample-based and full-file numbers silently would be a subtle dishonesty: "18.61% of flights are late" is a full-file fact, "F1 0.3704" is a sample fact. Each document labels them. | Use the sample everywhere (simpler, weaker descriptive claims); use the full file for everything (not possible here). |
 | 52 | Project | Two validation schemes are reported for every model, and the **lower** one is the one used in the abstract. | A single scheme invites cherry-picking; reporting both and quoting the pessimistic one is the only version that survives a "how do you know?" question. | Report the random split only; report both but quote the flattering one. |
 | 53 | Project | Publish the completed repository as **public** on GitHub (`ZiadAmin-Dev/flight-delay-early-alert`) with the existing `.gitignore` unchanged. | The team needs a shareable submission; 114 tracked files (~6.9 MB) contain code, docs, executed notebooks, figures, evidence and the 2.25 MB model artifact, while the 592 MB raw CSV, derived data and job queues stay ignored and no credentials or personal data are committed. Publishing the code is separate from #37, which still declines to deploy a public prediction endpoint on 2015 data. | Keep the project local only; commit the raw dataset or private credentials; deploy the app publicly. |
+| 54 | Project | For a fresh local checkout, run the app with `scikit-learn==1.7.2`, `streamlit` and `xgboost`; regenerate `data/processed/` with `scripts/build_dataset.py` only when re-running the analysis. | The saved pipeline is pickled with scikit-learn 1.7.2; version 1.9.1 raises `AttributeError: 'SimpleImputer' object has no attribute '_fill_dtype'` on prediction, while 1.7.2 has a Python 3.14 wheel and passes 8/8 app checks. The app reads only `models/`, so the git-ignored derived CSVs are not needed to serve it. | Rebuild the tracked artifact on a newer scikit-learn (would change the delivered model); commit derived data to git. |
 
 ## Decisions that were reconsidered
 
@@ -119,7 +120,7 @@ Two decisions changed after their first version, and both are recorded rather th
 | 6 - evaluation | #30, #31, #42, #43 |
 | 7 - explainability | #32, #33, #34, #44, #45 |
 | 8 - application | #35, #36, #37, #46, #47 |
-| project-wide | #39, #48, #49, #50, #51, #52, #53 |
+| project-wide | #39, #48, #49, #50, #51, #52, #53, #54 |
 
 ## Ideas that were measured and rejected
 
