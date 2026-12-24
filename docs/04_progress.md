@@ -257,6 +257,11 @@ day-grouped 0.3459 and the two unseen-period numbers sit next to it.
   `presentations/demo-presentation.pdf` (15 slides, 14 selected figures, 0.78 MB) — a clean,
   minimised Phase 0→8 overview for demonstrating the work without the full detail.
   `presentations/full-presentation.pdf` (the 50-slide cumulative deck) is left untouched.
+- **Notebook study PDF:** `scripts/build_notebook_explanation.py` reads the 12 embedded PNGs
+  directly from `notebooks/00_complete_project.ipynb` and produces
+  `presentations/notebook_explanation.pdf` (21 slides, 0.89 MB) — a section-by-section study guide
+  with the notebook's own numbers, including its data-driven correction that the worst day is
+  4 January (not 30 December at 43.7%).
 
 ---
 
