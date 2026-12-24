@@ -253,6 +253,10 @@ day-grouped 0.3459 and the two unseen-period numbers sit next to it.
   `phase_05.pdf` (31), `phase_06.pdf` (37), `phase_07.pdf` (43) and `phase_08.pdf` (50).
   Each PDF contains the introduction plus every phase up to N, with that phase's documented
   decisions and "what we deliberately did not do" slides; the final deck embeds all 35/35 figures.
+- **Short demo deck:** `scripts/build_short_presentation.py` produced
+  `presentations/demo-presentation.pdf` (15 slides, 14 selected figures, 0.78 MB) — a clean,
+  minimised Phase 0→8 overview for demonstrating the work without the full detail.
+  `presentations/full-presentation.pdf` (the 50-slide cumulative deck) is left untouched.
 
 ---
 
