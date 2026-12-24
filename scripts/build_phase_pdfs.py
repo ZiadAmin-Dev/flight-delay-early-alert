@@ -135,18 +135,57 @@ INTRO = [
 ]
 
 
+# Phase-specific slides drawn directly from docs/phases/phase_0N.md, appended after
+# the corresponding slides from scripts/build_presentation.py in the cumulative deck.
+PHASE_EXTRA: dict[int, list[dict]] = {
+    1: [
+        dict(phase="1", title="Phase 1 decisions — #6, #7, #16, #17, #18",
+             takeaway="The label, the prediction moment and the forbidden list are fixed here, before any modelling",
+             body=bp.table(["Decision", "What we chose", "Why / alternatives rejected"], [
+                 ["#6 Target definition", "is_delayed = ARRIVAL_DELAY >= 15", "BTS / industry definition; 5, 10, 30 min or regression answer a different question"],
+                 ["#7 Prediction moment", "schedule publication; 20 forbidden columns", "anything observed on the day leaks the answer"],
+                 ["#16 No duplicate protocol", "0 exact duplicate rows measured", "every row is a distinct flight; the real risk is same-day overlap (Phase 5)"],
+                 ["#17 Delay causes", "diagnostic only, never features", "the five causes sum exactly to ARRIVAL_DELAY on all 1,063,438 delayed flights"],
+                 ["#18 Identifiers", "TAIL_NUMBER, FLIGHT_NUMBER forbidden", "tail assigned late; 7,190 flight numbers carry no transferable meaning"],
+             ], ["22%", "32%", "46%"])),
+        dict(phase="1", title="What we deliberately did not do",
+             takeaway="Every count in this phase is a full-file count — no sampling, no quick shortcuts",
+             body='<div class="two"><div>'
+                  + bp.ul([
+                      "<strong>No cancelled flights labelled “not delayed”:</strong> they never arrived; calling them on time would teach the model that a cancellation looks like a normal flight.",
+                      "<strong>No cancellation model:</strong> a different target that would blur this label.",
+                      "<strong>No extreme-delay trimming:</strong> a 20-hour-late flight is still late under a 15-minute threshold.",
+                  ]) + '</div><div>'
+                  + bp.ul([
+                      "<strong>No tail number, flight number or delay causes</strong> as features, even though they would inflate a feature-importance chart.",
+                      "<strong>No sampling in Phase 1:</strong> 5,819,079 × 31 read in 500,000-row chunks with compact dtypes (1 GB RAM constraint).",
+                      "<strong>45-second version:</strong> 5.8M rows, 18.6% late, the answer written three times over, and 105,071 = cancelled + diverted = missing arrival delays.",
+                  ]) + '</div></div>'),
+    ],
+}
+
+
 def render(slide_list: list[dict]) -> str:
     parts = []
     for idx, s in enumerate(slide_list, 1):
         accent = bp.ACCENTS[s["phase"]]
         badge = bp.PHASE_NAMES[s["phase"]]
+        figs = s.get("figs") or []
+        if figs and not s.get("body"):
+            cols = s.get("cols", 2)
+            rows = (len(figs) + cols - 1) // cols
+            body = (f'<div class="figs cols-{cols}" '
+                    f'style="grid-template-rows:repeat({rows},minmax(0,1fr))">'
+                    + "".join(bp.img_tag(n) for n in figs) + '</div>')
+        else:
+            body = s.get("body", "")
         parts.append(
             f'<section class="slide{" cover" if s.get("cover") else ""}" '
             f'style="--accent:{accent}">'
             f'<div class="head"><span class="badge">{badge}</span>'
             f'<h1 class="title">{html.escape(s["title"])}</h1>'
             f'<p class="takeaway">{html.escape(s["takeaway"])}</p></div>'
-            f'<div class="body">{s["body"]}</div>'
+            f'<div class="body">{body}</div>'
             f'<div class="foot"><span>Flight Delay Early Alert · Introduction &amp; Phases 0–8 · '
             f'risk scores, not probabilities</span><span>{idx} / {len(slide_list)}</span></div>'
             f'</section>'
@@ -159,8 +198,9 @@ def render(slide_list: list[dict]) -> str:
 def build(phase: int) -> Path:
     assert 0 <= phase <= 8, "phase must be 0..8"
     chosen = list(INTRO)
-    if phase >= 1:
-        chosen += [s for s in bp.slides if s["phase"] in [str(i) for i in range(1, phase + 1)]]
+    for p in range(1, phase + 1):
+        chosen += [s for s in bp.slides if s["phase"] == str(p)]
+        chosen += PHASE_EXTRA.get(p, [])
     if phase == 8:
         chosen += [s for s in bp.slides if s["phase"] == "END"]
     name = "phase_00_introduction.pdf" if phase == 0 else f"phase_{phase:02d}.pdf"

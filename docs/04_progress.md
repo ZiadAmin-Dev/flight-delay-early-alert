@@ -248,8 +248,9 @@ day-grouped 0.3459 and the two unseen-period numbers sit next to it.
   libraries installed (Decision #55).
 - **Cumulative phase PDFs:** `scripts/build_phase_pdfs.py --phase N` builds a series in
   `presentations/` where each phase PDF builds on the previous one from `docs/phases/`.
-  `phase_00_introduction.pdf` (7 slides, 0.19 MB) is done; `phase_01.pdf` … `phase_08.pdf` are
-  generated with `--phase 1` … `--phase 8` (Decision #56).
+  `phase_00_introduction.pdf` (7 slides) and `phase_01.pdf` (11 slides, intro + Phase 1 with its
+  2 figures and decisions #6/#7/#16/#17/#18) are done; `phase_02.pdf` … `phase_08.pdf` are
+  generated with `--phase 2` … `--phase 8` (Decision #56).
 
 ---
 
