@@ -246,6 +246,10 @@ day-grouped 0.3459 and the two unseen-period numbers sit next to it.
   docs to `reports/Flight_Delay_Early_Alert_Presentation.pdf` (1.74 MB, 35/35 figures embedded,
   selectable text, 0 overflow on spot-checked slides) using Microsoft Edge headless — no new
   libraries installed (Decision #55).
+- **Cumulative phase PDFs:** `scripts/build_phase_pdfs.py --phase N` builds a series in
+  `presentations/` where each phase PDF builds on the previous one from `docs/phases/`.
+  `phase_00_introduction.pdf` (7 slides, 0.19 MB) is done; `phase_01.pdf` … `phase_08.pdf` are
+  generated with `--phase 1` … `--phase 8` (Decision #56).
 
 ---
 
